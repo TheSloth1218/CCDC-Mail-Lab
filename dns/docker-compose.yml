@@ -1,0 +1,72 @@
+services:
+  app:
+    image: powerdns-admin-prod-app:v0.6.1
+    build:
+      context: ./PowerDNS-Admin
+      dockerfile: docker/common/Dockerfile.app
+      args:
+        DOCKER_SCENARIO: production
+    container_name: powerdns_admin
+    restart: unless-stopped
+    ports:
+      - "9191:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+    environment:
+      FLASK_CONF: /app/configs/docker_config.py
+      SECRET_KEY: ${PDA_SECRET_KEY:?Set PDA_SECRET_KEY in .env}
+      SALT: ${PDA_SALT:?Set PDA_SALT in .env}
+
+      SQLALCHEMY_DATABASE_URI: "mysql://pda:${PDA_DB_PASSWORD:?Set PDA_DB_PASSWORD in .env}@mysql/pda"
+
+      PDNS_API_URL: http://pdns:8081
+      PDNS_API_KEY: ${PDNS_API_KEY:?Set PDNS_API_KEY in .env}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+      pdns:
+        condition: service_started
+    networks:
+      - dnsnet
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: pda
+      MYSQL_USER: pda
+      MYSQL_PASSWORD: ${PDA_DB_PASSWORD:?Set PDA_DB_PASSWORD in .env}
+    volumes:
+      - pda-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks:
+      - dnsnet
+
+  pdns:
+    image: powerdns/pdns-auth-51:5.1.5
+    restart: unless-stopped
+    environment:
+      PDNS_AUTH_API_KEY: ${PDNS_API_KEY:?Set PDNS_API_KEY in .env}
+    ports:
+      - "${PDNS_BIND_IP:?Set PDNS_BIND_IP in .env}:53:53/udp"
+      - "${PDNS_BIND_IP:?Set PDNS_BIND_IP in .env}:53:53/tcp"
+    volumes:
+      - pdns-data:/var/lib/powerdns
+    networks:
+      - dnsnet
+
+networks:
+  dnsnet:
+
+volumes:
+  pda-mysql:
+  pdns-data:

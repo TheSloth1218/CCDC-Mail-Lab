@@ -1,0 +1,13 @@
+dovecot_plain:
+  driver = dovecot
+  public_name = PLAIN
+  server_socket = /var/spool/exim4/dovecot.auth-client
+  server_set_id = $auth1
+  server_advertise_condition = ${if and {{def:tls_in_cipher}{eq{$received_port}{587}}}{yes}{no}}
+
+dovecot_login:
+  driver = dovecot
+  public_name = LOGIN
+  server_socket = /var/spool/exim4/dovecot.auth-client
+  server_set_id = $auth1
+  server_advertise_condition = ${if and {{def:tls_in_cipher}{eq{$received_port}{587}}}{yes}{no}}

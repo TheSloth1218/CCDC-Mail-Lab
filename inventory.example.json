@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "zone": "mail-lab.test",
+  "dns": {
+    "address": "192.168.50.10",
+    "compose_dir": "/opt/powerdns",
+    "service": "pdns",
+    "reverse_dns": true
+  },
+  "teams": {
+    "1": {
+      "relay": {
+        "hostname": "mail-relay1",
+        "mail": "192.168.50.11/24",
+        "management": "192.168.60.11/24"
+      },
+      "corp": {
+        "hostname": "corp-mail1",
+        "mail": "192.168.50.12/24",
+        "management": "192.168.60.12/24"
+      },
+      "ext": {
+        "hostname": "ext-mail1",
+        "mail": "192.168.50.13/24",
+        "management": "192.168.60.13/24"
+      }
+    }
+  }
+}

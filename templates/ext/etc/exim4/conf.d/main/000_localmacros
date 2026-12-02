@@ -1,0 +1,24 @@
+ROUTER_DNSLOOKUP_IGNORE_TARGET_HOSTS = <; !192.168.50.11 ; 0.0.0.0 ; 127.0.0.0/8 ; 192.168.0.0/16 ; 172.16.0.0/12 ; 10.0.0.0/8 ; 169.254.0.0/16 ; 255.255.255.255 ; ::/128 ; ::1/128 ; fc00::/7 ; fe80::/10 ; 100::/64
+MAIN_TLS_ENABLE = yes
+MAIN_TLS_CERTIFICATE = /etc/exim4/exim.crt
+MAIN_TLS_PRIVATEKEY = /etc/exim4/exim.key
+
+daemon_smtp_ports = 25 : 587
+
+CHECK_RCPT_LOCAL_ACL_FILE = /etc/exim4/submission-acl
+
+# DKIM signing
+DKIM_DOMAIN = ${if eqi{$sender_address_domain}{external.team1.mail-lab.test}{external.team1.mail-lab.test}{}}
+DKIM_SELECTOR = mail
+DKIM_PRIVATE_KEY = /etc/exim4/dkim/mail.private
+DKIM_CANON = relaxed
+DKIM_STRICT = false
+
+# Detailed DKIM logging
+MAIN_LOG_SELECTOR = +tls_peerdn +dkim_verbose
+
+
+# SpamAssassin integration
+spamd_address = 127.0.0.1 783
+
+CHECK_DATA_LOCAL_ACL_FILE = /etc/exim4/spamassassin-acl

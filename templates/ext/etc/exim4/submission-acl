@@ -1,0 +1,4 @@
+deny
+  condition = ${if eq{$received_port}{587}{yes}{no}}
+  !authenticated = *
+  message = SMTP submission requires authentication

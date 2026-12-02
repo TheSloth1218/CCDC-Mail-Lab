@@ -1,0 +1,11 @@
+# Remove untrusted copies of our filtering headers
+warn
+    remove_header = X-Rspamd-Score : X-Rspamd-Action : X-Rspamd-Report
+
+# Scan all incoming messages
+warn
+    spam = nobody:true/defer_ok
+    add_header = X-Rspamd-Score: $spam_score
+    add_header = X-Rspamd-Action: $spam_action
+    add_header = X-Rspamd-Report: $spam_report
+    log_message = Rspamd score=$spam_score action=$spam_action

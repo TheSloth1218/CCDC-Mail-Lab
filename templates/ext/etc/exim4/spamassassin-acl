@@ -1,0 +1,12 @@
+warn
+    remove_header = X-SpamAssassin-Score : X-SpamAssassin-Report : X-SpamAssassin-Status
+
+warn
+    spam = nobody:true/defer_ok
+    add_header = X-SpamAssassin-Score: $spam_score
+    add_header = X-SpamAssassin-Report: $spam_report
+    log_message = SpamAssassin score=$spam_score
+
+warn
+    spam = nobody/defer_ok
+    add_header = X-SpamAssassin-Status: Yes

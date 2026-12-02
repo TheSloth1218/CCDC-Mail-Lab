@@ -1,0 +1,7 @@
+ROUTER_DNSLOOKUP_IGNORE_TARGET_HOSTS = <; !192.168.50.13 ; 0.0.0.0 ; 127.0.0.0/8 ; 192.168.0.0/16 ; 172.16.0.0/12 ; 10.0.0.0/8 ; 169.254.0.0/16 ; 255.255.255.255 ; ::/128 ; ::1/128 ; fc00::/7 ; fe80::/10 ; 100::/64
+# Rspamd integration
+spamd_address = 127.0.0.1 11333 variant=rspamd
+
+CHECK_DATA_LOCAL_ACL_FILE = /etc/exim4/rspamd-acl
+
+
