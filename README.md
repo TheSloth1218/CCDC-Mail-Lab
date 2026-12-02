@@ -1,6 +1,6 @@
 # CCDC Mail Range
 
-A reusable four-host Linux lab for learning email infrastructure and DNS. It deploys two mail organizations connected by an SMTP gateway, with webmail, authenticated submission, DNS-based sender authentication, and spam filtering. The original configuration was deployed and passed automated mail-flow tests across six independent environments.
+A reusable four-host Linux lab for learning email infrastructure and DNS. It deploys two mail organizations connected by an SMTP gateway, with webmail, authenticated submission, DNS-based sender authentication, and spam filtering. 
 
 ## Architecture
 
