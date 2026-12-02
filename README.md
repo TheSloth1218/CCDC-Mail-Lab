@@ -110,4 +110,4 @@ Deployment checks TLS, IMAP/POP3 login, SMTP AUTH, bidirectional delivery, DKIM,
 
 Reruns reapply managed configurations, restart services and reset mail user passwords to saved values. Existing mailboxes, database contents and matching certificates/DKIM keys are retained. Use a separate `--state` file for a different environment.
 
-**Lab use only.** Spam filtering and DMARC are non-enforcing, inter-server TLS is opportunistic, and the management network should remain private. Do not commit live inventories, credential state, private keys, raw exports or `.env` files. Upstream application software is obtained from its respective projects.
+**Lab use only.** Spam filtering and DMARC are non-enforcing, inter-server TLS is opportunistic, and the management network should remain private. 
